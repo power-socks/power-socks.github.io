@@ -55,7 +55,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
 .mast>*{pointer-events:auto}
 .mast nav{display:flex;gap:26px;font-size:15px;font-weight:700}
 .mast nav a{text-decoration:none}
-.mast nav a:hover{color:var(--shu)}
 .logo{display:block;width:clamp(140px,12vw,190px);aspect-ratio:730/103;background:var(--navy);-webkit-mask:url(assets/logo.webp) center/contain no-repeat;mask:url(assets/logo.webp) center/contain no-repeat}
 .mast .store{justify-self:end;font-size:14px;font-weight:700;text-decoration:none;border:2px solid var(--navy);border-radius:999px;padding:5px 18px}
 .edge{position:fixed;top:50%;z-index:40;writing-mode:vertical-rl;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--shu);translate:0 -50%}
@@ -92,8 +91,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none
 .vh p{writing-mode:vertical-rl;font-size:clamp(13px,1vw,15px);font-weight:700;line-height:2;letter-spacing:.12em;margin-top:clamp(30px,4vw,60px)}
 
 /* ボタン */
-.btn{display:inline-flex;align-items:center;justify-content:center;width:300px;max-width:100%;height:64px;border-radius:6px;background:var(--navy);color:var(--cream);font-weight:700;font-size:17px;text-decoration:none;letter-spacing:.04em;transition:background .25s}
-.btn:hover{background:var(--shu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:300px;max-width:100%;height:64px;border-radius:6px;background:var(--navy);color:var(--cream);font-weight:700;font-size:17px;text-decoration:none;letter-spacing:.04em}
 
 /* ===== 御祈祷（重ね写真スライダー） ===== */
 .temple{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(48px,6vw,110px);align-items:center}
@@ -388,8 +386,7 @@ footer .logo{background:var(--cream)}
 .board .pic img{transition:scale .5s cubic-bezier(.2,.8,.2,1)}
 .board:hover .pic img{scale:1.05}
 .sws,.cn{display:inline-flex;vertical-align:middle}.sws{margin:8px 10px 2px 0}
-.board .btn{background:var(--shu);color:#FFF9EA;font-size:20px;font-weight:900;letter-spacing:.2em;text-indent:.2em;box-shadow:0 5px 0 #8E120D;transition:transform .15s,box-shadow .15s,background .25s}
-.board .btn:hover{background:#E12A22;transform:translateY(2px);box-shadow:0 3px 0 #8E120D}
+.board .btn{background:var(--shu);color:#FFF9EA;font-size:20px;font-weight:900;letter-spacing:.2em;text-indent:.2em;box-shadow:0 5px 0 #8E120D;transition:transform .15s,box-shadow .3s}
 .board .btn:active{transform:translateY(5px);box-shadow:none}
 .board details{margin-top:18px}
 .board{opacity:0}
@@ -637,7 +634,7 @@ button,input,select,textarea{font-family:inherit}
   #spreads .s4 .big4{font-size:10.1vw;margin-top:.15em}
   .s4-ph{height:72vw;margin:18px 0 0 -20px}.s4-ph .s{right:-1%;bottom:-8%;width:30%}
   #spreads .s4-b{padding-top:44px;gap:1.2em}
-  #spreads .s4 .sp-han{top:12px;right:-8px;--w:96px}
+  #spreads .s4 .sp-han{top:12px;right:-8px;--w:clamp(70px,23vw,96px)}
 }
 .still #spreads *{transition:none!important}.still .ne,.still .big4 span,.still .s2-legs img,.still .ray{animation:none!important}.still .big4 span{opacity:1;transform:none}.still .ne{transform:rotate(-17deg)}
 @media (prefers-reduced-motion:reduce){#spreads *{transition:none!important;animation:none!important}.big4 span{opacity:1;transform:none}}
@@ -713,10 +710,34 @@ button,input,select,textarea{font-family:inherit}
 .s4-ph figcaption b{font-size:calc(var(--w)*.092);font-weight:400;-webkit-text-stroke:.02em currentColor}
 .s4-ph figcaption i{font-style:normal;font-size:calc(var(--w)*.066);letter-spacing:.08em;color:var(--shu);margin-top:.2em}
 @media (min-width:901px){#spreads .s4{padding-bottom:clamp(84px,11svh,116px)}}
-@media (max-width:900px){.s4-ph figure.s{--w:clamp(164px,50cqw,330px);right:0;bottom:-24%}#spreads .s4-b{padding-top:calc(24px + 19vw)}}
+@media (max-width:900px){.s4-ph{height:84vw}.s4-ph .m{object-position:0 62%}.s4-ph figure.s{--w:clamp(146px,49cqw,400px);left:1.5%;right:auto;bottom:-20%;rotate:-3deg}.s4-ph figcaption span,.s4-ph figcaption i{font-size:calc(var(--w)*.074)}#spreads .s4-b{padding-top:calc(24px + 19vw)}}
 
 /* お守り：見出しの「カ」とラベルが触れないようにする（PC） */
 @media (min-width:901px){#spreads .s1 .sp-han{left:1.3vw;--w:min(11vw,22svh)}}
+/* ===== ホバー：色が下から静かに上がり、文字が1字ずつ入れ替わる ===== */
+.rl{display:inline-flex;clip-path:inset(0 -2px);text-indent:0;white-space:pre}
+.rl i{position:relative;display:block;font-style:normal;transition:transform .55s cubic-bezier(.3,.9,.2,1);transition-delay:calc(var(--n)*22ms)}
+.rl i::after{content:attr(data-c);position:absolute;left:0;top:100%}
+.board .btn .rl{padding-left:.2em}
+.mast nav a{transition:opacity .35s}
+.mast nav .rl i::after{color:var(--shu)}
+.ink{--fill:var(--shu);position:relative;overflow:hidden;isolation:isolate}
+.board .btn.ink{--fill:var(--navy)}
+.ink::after{content:"";position:absolute;z-index:-1;inset:-1px;background:var(--fill);pointer-events:none;transform:scaleY(0);transform-origin:50% 0;transition:transform .5s cubic-bezier(.5,0,.15,1)}
+.mast .store{transition:color .3s,border-color .3s}
+.ink:active{scale:.97}
+.board .btn.ink:active{scale:none}
+.ink:focus-visible::after{transform:none;transform-origin:50% 100%}
+.mast .store:focus-visible{color:var(--cream);border-color:var(--shu)}
+@media (hover:hover) and (pointer:fine){
+  .mast nav a:hover .rl i,.ink:hover .rl i{transform:translateY(-100%)}
+  .mast nav:hover a:not(:hover){opacity:.38}
+  .ink:hover::after{transform:none;transform-origin:50% 100%}
+  .mast .store:hover{color:var(--cream);border-color:var(--shu)}
+  .board .btn.ink:hover{box-shadow:0 5px 0 #0D1526}
+  .ink:hover .ext .ar{animation:extFly .6s cubic-bezier(.6,0,.2,1)}
+}
+@keyframes extFly{0%{transform:none}45%{transform:translate(16px,-16px)}46%{transform:translate(-16px,16px)}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -807,7 +828,7 @@ button,input,select,textarea{font-family:inherit}
     <div class="mqbig" aria-hidden="true"><div id="mqbig"></div></div>
     <div class="boards" id="boards"></div>
   </div>
-  <div class="shopall"><a class="btn" href="https://running-hr.store/" target="_blank" rel="noopener" aria-label="POWERSOCKS公式ストアを新しいタブで開く（STORE）">STORE<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h14v-5M14 4h6v6M20 4l-9 9"/></svg></a></div>
+  <div class="shopall"><a class="btn" href="https://running-hr.store/" target="_blank" rel="noopener" aria-label="POWERSOCKS公式ストアを新しいタブで開く（STORE）">STORE<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h14v-5"/><path class="ar" d="M14 4h6v6M20 4l-9 9"/></svg></a></div>
 </section>
 </main>
 
@@ -950,6 +971,17 @@ boards.querySelectorAll('.board').forEach(function(b){var p=b.dataset.p,d=P[p],c
 
 /* 一覧のカード：画面に入ったら左から順に登場 */
 (function(){var b=[].slice.call(document.querySelectorAll('.board'));function f(){b=b.filter(function(e){if(e.getBoundingClientRect().top<innerHeight*.7){e.classList.add('pop');e.closest('.band').classList.add('don');return false}return true})}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+/* ホバー：文字を1字ずつに分ける（動きはCSS） */
+(function(){
+  document.querySelectorAll('.mast nav a,.mast .store,.btn').forEach(function(el){
+    var t=[].filter.call(el.childNodes,function(n){return n.nodeType===3&&n.data.trim()})[0];if(!t)return;
+    var w=document.createElement('span');w.className='rl';w.setAttribute('aria-hidden','true');
+    if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',t.data.trim());
+    Array.from(t.data.trim()).forEach(function(c,n){var i=document.createElement('i');i.textContent=i.dataset.c=c;i.style.setProperty('--n',n);w.appendChild(i)});
+    el.replaceChild(w,t);
+    if(!el.closest('nav'))el.classList.add('ink');
+  });
+})();
 </script>
 </body>
 </html>
