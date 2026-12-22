@@ -386,8 +386,7 @@ footer .logo{background:var(--cream)}
 .board .pic img{transition:scale .5s cubic-bezier(.2,.8,.2,1)}
 .board:hover .pic img{scale:1.05}
 .sws,.cn{display:inline-flex;vertical-align:middle}.sws{margin:8px 10px 2px 0}
-.board .btn{background:var(--shu);color:#FFF9EA;font-size:20px;font-weight:900;letter-spacing:.2em;text-indent:.2em;box-shadow:0 5px 0 #8E120D;transition:transform .15s,box-shadow .3s}
-.board .btn:active{transform:translateY(5px);box-shadow:none}
+.board .btn{background:var(--shu);color:#FFF9EA;font-size:20px;font-weight:900;letter-spacing:.2em;text-indent:.2em}
 .board details{margin-top:18px}
 .board{opacity:0}
 .board.pop{animation:boardPop .62s cubic-bezier(.3,.9,.4,1) both}
@@ -726,7 +725,6 @@ button,input,select,textarea{font-family:inherit}
 .ink::after{content:"";position:absolute;z-index:-1;inset:-1px;background:var(--fill);pointer-events:none;transform:scaleY(0);transform-origin:50% 0;transition:transform .5s cubic-bezier(.5,0,.15,1)}
 .mast .store{transition:color .3s,border-color .3s}
 .ink:active{scale:.97}
-.board .btn.ink:active{scale:none}
 .ink:focus-visible::after{transform:none;transform-origin:50% 100%}
 .mast .store:focus-visible{color:var(--cream);border-color:var(--shu)}
 @media (hover:hover) and (pointer:fine){
@@ -734,7 +732,6 @@ button,input,select,textarea{font-family:inherit}
   .mast nav:hover a:not(:hover){opacity:.38}
   .ink:hover::after{transform:none;transform-origin:50% 100%}
   .mast .store:hover{color:var(--cream);border-color:var(--shu)}
-  .board .btn.ink:hover{box-shadow:0 5px 0 #0D1526}
   .ink:hover .ext .ar{animation:extFly .6s cubic-bezier(.6,0,.2,1)}
 }
 @keyframes extFly{0%{transform:none}45%{transform:translate(16px,-16px)}46%{transform:translate(-16px,16px)}100%{transform:none}}
