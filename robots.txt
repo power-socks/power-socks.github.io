@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://power-socks.github.io/brandsite.xml
+Sitemap: https://powersocks.jp/brandsite.xml
