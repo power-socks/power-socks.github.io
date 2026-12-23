@@ -800,6 +800,9 @@ body:has(.kv:not(.ready)) .kbadge{animation-play-state:paused}
 @media (min-width:901px){.board .say{--f:calc(clamp(200px,calc(53svh - 138px),20.2vw)*.07)}}
 /* 御祈祷動画の暗い部分をベージュ寄りに持ち上げ、影をうすく */
 .lead-bg::after{content:"";position:absolute;inset:0;background:#7d6a45;mix-blend-mode:screen}
+/* アクセス計測のお知らせ */
+footer .ganote{flex:1 0 100%;margin:14px 0 0;padding-top:20px;border-top:1px solid rgba(250,238,208,.18);font-size:12px;line-height:1.9;opacity:.78;word-break:auto-phrase}
+footer .ganote a{display:inline-block;margin-right:1.6em;color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -899,7 +902,7 @@ body:has(.kv:not(.ready)) .kbadge{animation-play-state:paused}
     <svg class="ar" viewBox="0 0 20 20"><path d="M4 16 16 4M7 4h9v9"/></svg>
   </span></span></a>
 
-<footer><span class="logo" style="width:150px" role="img" aria-label="POWERSOCKS"></span><span>勝負の日に履く、お守り。</span></footer>
+<footer><span class="logo" style="width:150px" role="img" aria-label="POWERSOCKS"></span><span>勝負の日に履く、お守り。</span><p class="ganote">このサイトでは、利用状況を知るためにGoogleアナリティクスを使っています。Cookieを通じて、見たページや押したボタンなどの情報がGoogleに送信されます。お名前など、個人を特定する情報は集めていません。<br><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの扱い</a><a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止める方法</a></p></footer>
 
 <dialog id="dlg"><button class="x" type="button" aria-label="閉じる">×</button><div class="in" id="dlg-in"></div></dialog>
 
@@ -1052,6 +1055,23 @@ boards.querySelectorAll('.board').forEach(function(b){var p=b.dataset.p,d=P[p],c
     el.replaceChild(w,t);
     if(!el.closest('nav'))el.classList.add('ink');
   });
+})();
+/* アクセス計測：公開サイトでだけ動く。?gatest は送信せずに動作だけ確認 */
+(function(){
+  var ID='G-G1Z7VV2X84',live=location.hostname==='powersocks.jp',test=!live&&/[?&]gatest/.test(location.search);
+  if(!live&&!test)return;
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  if(live){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(g)}
+  function info(a){
+    if(a.id==='kbadge'){var w=a.querySelector('.w.on');return{place:'badge',badge_text:w?w.textContent:''}}
+    var b=a.closest('.board');if(!b)return{place:a.closest('.shopall')?'list_store':'header_store'};
+    var o={place:'buy',product:P[b.dataset.p].jp},v=new URL(a.href).searchParams.get('variant');
+    P[b.dataset.p].colors.forEach(function(c){if(c.v===v||c.vL===v){o.color=c.n;o.size=c.v===v?'M':'L'}});return o}
+  function link(e){return e.target.closest&&e.target.closest('a[href^="https://running-hr.store"]')}
+  function mark(e){var a=link(e);if(!a)return;var u=new URL(a.href);u.searchParams.set('utm_source','powersocks_jp');u.searchParams.set('utm_medium','referral');u.searchParams.set('utm_campaign','brandsite');u.searchParams.set('utm_content',info(a).place);a.href=u.href}
+  function send(e){var a=link(e);if(!a||(e.type==='auxclick'&&e.button!==1))return;mark(e);gtag('event','store_click',info(a))}
+  addEventListener('pointerdown',mark,true);addEventListener('click',send,true);addEventListener('auxclick',send,true);
 })();
 </script>
 </body>
