@@ -739,22 +739,55 @@ button,input,select,textarea{font-family:inherit}
 .kv{--shu:#CF3A22;--navy:#CF3A22;--cream:#FAF6EC;isolation:isolate}
 .kv::before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/paper-grain.webp) 0 0/480px auto,url(assets/paper-tone-shiro.webp) 50% 0/2000px auto,#FAF6EC;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
 .kv .kv-logo{background:#1C2940}
-.tape{--th:clamp(50px,8.6svh,84px);position:absolute;left:var(--pad);right:var(--pad);height:var(--th);display:flex;align-items:center;overflow:hidden;background:#FFFDF7;border:4px solid var(--shu);border-radius:999px;z-index:4;pointer-events:none}
-.tape div{display:flex;flex:none;white-space:nowrap;font-family:var(--fat);font-size:calc(var(--th)*.5);line-height:1;color:var(--shu);animation:mq 90s linear infinite}
-.tape span{padding-right:1.1em}
-.tape.t{top:72px;animation:tapeR .9s cubic-bezier(.7,0,.2,1) 1.2s both}
-.tape.t div{animation-direction:reverse}
+.tape{position:absolute;left:var(--pad);right:var(--pad);height:var(--th);z-index:4;pointer-events:none}
+.tape::before{content:"";position:absolute;inset:0;background:#FFFDF7;border:4px solid var(--shu);border-radius:999px}
+/* 靴下は帯の上下に少しはみ出す。左右の端は、ふっと消える */
+.tape .tr{position:absolute;inset:calc(var(--th)*-.6) 6px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 calc(var(--th)*1.1),#000 calc(100% - var(--th)*1.1),transparent);mask:linear-gradient(90deg,transparent,#000 calc(var(--th)*1.1),#000 calc(100% - var(--th)*1.1),transparent)}
+.tape .tr>div{display:flex;align-items:center;width:max-content;height:100%;white-space:nowrap;font-family:var(--fat);font-size:calc(var(--th)*.48);line-height:1;color:var(--shu);animation:mq 152s linear infinite}
+.tape img{flex:none;height:calc(var(--th)*1.72);width:auto;margin:0 calc(var(--th)*.6);rotate:-5deg}
+.tape img:nth-of-type(even){rotate:7deg}
+.tape.t{top:var(--tt);animation:tapeR .9s cubic-bezier(.7,0,.2,1) 1.2s both}
+.tape.t .tr>div{animation-direction:reverse}
+.tape.b .tr>div{animation-delay:-13s}
 .tape.b{bottom:var(--tb);animation:tapeL .9s cubic-bezier(.7,0,.2,1) 1.2s both}
-@keyframes tapeR{from{clip-path:inset(0 100% 0 0 round 999px)}to{clip-path:inset(0 round 999px)}}
-@keyframes tapeL{from{clip-path:inset(0 0 0 100% round 999px)}to{clip-path:inset(0 round 999px)}}
+@keyframes tapeR{from{clip-path:inset(-60px 100% -60px 0)}to{clip-path:inset(-60px 0)}}
+@keyframes tapeL{from{clip-path:inset(-60px 0 -60px 100%)}to{clip-path:inset(-60px 0)}}
 .win .o0{stroke:var(--cream);stroke-width:76}
 @media (min-width:761px){
-  .kv{--th:clamp(50px,8.6svh,84px);--tb:clamp(14px,2.4svh,26px);--in:calc(100svh - 72px - var(--tb) - 2*var(--th));--mid:calc(72px + var(--th) + var(--in)/2)}
-  .big{top:calc(72px + var(--th) + 1.8svh);bottom:calc(var(--tb) + var(--th) + 1.8svh);gap:1vw;padding:0 2.2vw}
+  .kv{--th:clamp(44px,7.2svh,72px);--tt:calc(62px + var(--th)*.42);--tb:calc(var(--th)*.5);--in:calc(100svh - var(--tt) - var(--tb) - 2*var(--th));--mid:calc(var(--tt) + var(--th) + var(--in)/2)}
+  .big{top:calc(var(--tt) + var(--th)*1.42);bottom:calc(var(--tb) + var(--th)*1.42);gap:1vw;padding:0 2.2vw}
   .big svg{transform:none;height:100%;width:auto;flex:1 1 0;min-width:0;max-width:calc(var(--in)*1.3)}
   .win{top:var(--mid);width:auto;height:calc(var(--in) - 72px)}
 }
 @media (max-width:760px){.win .o0{stroke-width:46}.tape{display:none}}
+/* ===== 画面右下に追従する購入バッジ：外周の文字がゆっくり回り、中の言葉が4秒ごとに替わる ===== */
+.kbadge{--w:clamp(178px,min(15.6vw,28.5svh),270px);position:fixed;right:clamp(12px,1.5vw,30px);bottom:clamp(10px,1.8svh,20px);width:var(--w);height:var(--w);z-index:40;color:#1C2940;text-decoration:none;animation:buyIn .7s cubic-bezier(.2,1.5,.4,1) 3.1s both}
+.kbadge .kb-m{position:absolute;inset:0;transition:scale .35s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 9px rgba(60,20,10,.26))}
+.kbadge .kb-i{position:absolute;inset:0;animation:buySway 2.6s ease-in-out infinite alternate}
+.kbadge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kbadge .rot{animation:buyRot 26s linear infinite;transform-origin:50% 50%}
+.kbadge .bg{fill:#FFEA2B;stroke:#FAF6EC;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+.kbadge text{font-family:var(--fat);font-size:13px;fill:#CF3A22}
+.kbadge .w{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--got);font-weight:900;font-synthesis:none;-webkit-text-stroke:.018em currentColor;line-height:1.3;letter-spacing:.01em;white-space:nowrap;opacity:0;translate:0 14%;transition:opacity .16s,translate .2s}
+.kbadge .w.on{opacity:1;translate:0 -3%;transition:opacity .22s .08s,translate .4s cubic-bezier(.2,1.5,.4,1) .08s}
+.kbadge .w.out{translate:0 -20%}
+.kbadge .w{font-size:calc(var(--w)*.124)}
+body:has(.kv:not(.ready)) .kbadge{animation-play-state:paused}
+.kbadge .ar{inset:auto auto 23.5% 50%;width:9.5%;height:9.5%;translate:-50% 0;fill:none;stroke:#1C2940;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kbadge:hover .kb-m,.kbadge:focus-visible .kb-m{scale:1.06}
+.kbadge:focus-visible{outline:3px solid #1C2940;outline-offset:4px;border-radius:50%}
+/* 商品カードのところまで来たら、ふわっと消える */
+.kbadge .kb-m{transition:scale .35s cubic-bezier(.2,.8,.2,1),opacity .5s ease,translate .6s ease,visibility 0s}
+.kbadge.off{pointer-events:none!important}.kbadge.off .kb-m{opacity:0;translate:0 18px;visibility:hidden;pointer-events:none!important;transition:scale .35s,opacity .5s ease,translate .6s ease,visibility 0s .6s}
+@keyframes buyIn{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes buySway{from{transform:translateY(-3px) rotate(-5deg)}to{transform:translateY(3px) rotate(4deg)}}
+@keyframes buyRot{to{transform:rotate(360deg)}}
+@media (max-width:760px){.kbadge{--w:clamp(140px,40vw,172px);right:8px;bottom:12px}}
+/* 横幅がせまい画面では、文章やボタンにかぶらないよう、ファーストビューを過ぎたら少し小さく */
+@media (max-width:1600px){.kbadge .kb-m{transform-origin:100% 100%}.kbadge.mini .kb-m{scale:.7}.kbadge.mini{pointer-events:none}.kbadge.mini .kb-m{pointer-events:auto}}
+/* 御祈祷の背景：足柄山と最乗寺の絵をうっすら敷く */
+#gokito::before{content:"";position:absolute;z-index:-1;left:50%;top:53.5%;translate:-50% -50%;width:min(97vw,156svh);aspect-ratio:1186/672;background:url(assets/ashigara.webp) 50% 50%/contain no-repeat;opacity:.135;pointer-events:none}
+@media (max-width:760px){#gokito::before{width:168vw;top:0;translate:-50% 0;opacity:.13}}
 </style>
 </head>
 <body>
@@ -785,7 +818,8 @@ button,input,select,textarea{font-family:inherit}
     <svg viewBox="2 4 96 96"><text x="50" y="88" text-anchor="middle" font-family="Dela Gothic One" font-size="100" fill="url(#gAi)" filter="url(#goo)">勝</text></svg>
     <svg viewBox="2 4 96 96"><mask id="fuGap" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><rect x="-20" y="-20" width="140" height="140" fill="#fff"/><rect x="33" y="28.20" width="31" height="1.6" rx=".8" fill="#000"/><rect x="29.9" y="40.36" width="40" height="1.6" rx=".8" fill="#000"/><rect x="29.9" y="50.07" width="40" height="1.6" rx=".8" fill="#000"/><rect x="29.9" y="59.78" width="40" height="1.6" rx=".8" fill="#000"/></mask><g mask="url(#fuGap)"><text x="50" y="88" text-anchor="middle" font-family="Dela Gothic One" font-size="100" fill="url(#gAi)" filter="url(#goo)">負</text></g></svg>
   </div>
-  <div class="tape t" aria-hidden="true"><div><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span></div></div><div class="tape b" aria-hidden="true"><div><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span><span>勝負靴下</span><span>POWERSOCKS</span></div></div>
+  <div class="tape t" aria-hidden="true"><div class="tr"><div><span>勝負靴下</span><img src="assets/sock_ec.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_lp.webp" alt=""><span>勝負靴下</span><img src="assets/sock_yg.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_red.webp" alt=""><span>勝負靴下</span><img src="assets/sock_yw.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_dp.webp" alt=""><span>勝負靴下</span><img src="assets/sock_sb.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_ec.webp" alt=""><span>勝負靴下</span><img src="assets/sock_lp.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_yg.webp" alt=""><span>勝負靴下</span><img src="assets/sock_red.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_yw.webp" alt=""><span>勝負靴下</span><img src="assets/sock_dp.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_sb.webp" alt=""><span>勝負靴下</span><img src="assets/sock_ec.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_lp.webp" alt=""><span>勝負靴下</span><img src="assets/sock_yg.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_red.webp" alt=""><span>勝負靴下</span><img src="assets/sock_yw.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_dp.webp" alt=""><span>勝負靴下</span><img src="assets/sock_sb.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_ec.webp" alt=""><span>勝負靴下</span><img src="assets/sock_lp.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_yg.webp" alt=""><span>勝負靴下</span><img src="assets/sock_red.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_yw.webp" alt=""><span>勝負靴下</span><img src="assets/sock_dp.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_sb.webp" alt=""></div></div></div>
+  <div class="tape b" aria-hidden="true"><div class="tr"><div><span>勝負靴下</span><img src="assets/sock_lp.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_yw.webp" alt=""><span>勝負靴下</span><img src="assets/sock_sb.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_dp.webp" alt=""><span>勝負靴下</span><img src="assets/sock_ec.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_red.webp" alt=""><span>勝負靴下</span><img src="assets/sock_yg.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_lp.webp" alt=""><span>勝負靴下</span><img src="assets/sock_yw.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_sb.webp" alt=""><span>勝負靴下</span><img src="assets/sock_dp.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_ec.webp" alt=""><span>勝負靴下</span><img src="assets/sock_red.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_yg.webp" alt=""><span>勝負靴下</span><img src="assets/sock_lp.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_yw.webp" alt=""><span>勝負靴下</span><img src="assets/sock_sb.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_dp.webp" alt=""><span>勝負靴下</span><img src="assets/sock_ec.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_red.webp" alt=""><span>勝負靴下</span><img src="assets/sock_yg.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_lp.webp" alt=""><span>勝負靴下</span><img src="assets/sock_yw.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_sb.webp" alt=""><span>勝負靴下</span><img src="assets/sock_dp.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_ec.webp" alt=""><span>勝負靴下</span><img src="assets/sock_red.webp" alt=""><span>POWERSOCKS</span><img src="assets/sock_yg.webp" alt=""></div></div></div>
   <div class="win" id="win"><svg class="fr" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="o0" id="f0"/></svg>
     <div class="ph">
       <img class="on" src="assets/kv_three.webp" alt="POWERSOCKSを履いた3人の足元">
@@ -808,7 +842,6 @@ button,input,select,textarea{font-family:inherit}
 <section class="sec" id="gokito">
   <div class="vh rv"><span class="dots"><i></i><i></i><i></i></span><h2>御祈祷</h2><p>大雄山最乗寺にて</p></div>
   <div class="temple">
-    <img class="bgart" src="assets/pullup-line.png" alt="" aria-hidden="true">
     <div class="stack rv" id="stack">
       <span class="line" aria-hidden="true"></span>
       <figure><img src="assets/temple_garan.webp" alt="杉山を背にした大雄山最乗寺の伽藍"></figure>
@@ -839,7 +872,7 @@ button,input,select,textarea{font-family:inherit}
 </section>
 
 <!-- 一覧 -->
-<div class="talk-intro shop-intro" id="shop"><div class="vh rv"><span class="dots"><i></i><i></i><i></i></span><h2>勝負靴下一覧</h2></div><p class="bc"><span class="ln"><span>そして、ハマると…</span></span><span class="ln"><span><em>脱げなくなる</em>らしいよ。</span></span></p></div>
+<div class="talk-intro shop-intro" id="shop"><div class="vh rv"><span class="dots"><i></i><i></i><i></i></span><h2>勝負靴下一覧</h2></div><p class="bc"><span class="ln"><span>そしてハマると…</span></span><span class="ln"><span><em>脱げなくなる</em>らしい。</span></span></p></div>
 <section class="sec shop-list" id="shop-list">
   <div class="band">
     <div class="mqbig" aria-hidden="true"><div id="mqbig"></div></div>
@@ -848,6 +881,11 @@ button,input,select,textarea{font-family:inherit}
   <div class="shopall"><a class="btn" href="https://running-hr.store/" target="_blank" rel="noopener" aria-label="POWERSOCKS公式ストアを新しいタブで開く（STORE）">STORE<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h14v-5"/><path class="ar" d="M14 4h6v6M20 4l-9 9"/></svg></a></div>
 </section>
 </main>
+<a class="kbadge" id="kbadge" href="https://running-hr.store/" target="_blank" rel="noopener" aria-label="ストアで購入する（新しいタブで開きます）"><span class="kb-m" aria-hidden="true"><span class="kb-i">
+    <svg class="rot" viewBox="0 0 200 200"><path class="bg" d="M100.0 1.9L103.2 2.4L106.3 3.9L109.3 6.0L112.1 8.1L114.9 9.8L117.7 10.8L120.8 11.0L124.0 10.5L127.4 9.6L131.0 8.8L134.4 8.6L137.5 9.4L140.3 11.1L142.6 13.6L144.5 16.7L146.3 19.7L148.3 22.4L150.5 24.4L153.2 25.7L156.4 26.5L160.0 27.0L163.5 27.6L166.7 28.8L169.4 30.6L171.2 33.3L172.4 36.5L173.0 40.0L173.5 43.6L174.3 46.8L175.6 49.5L177.6 51.7L180.3 53.6L183.3 55.5L186.4 57.4L188.9 59.7L190.6 62.5L191.4 65.6L191.2 69.0L190.4 72.6L189.5 76.0L189.0 79.2L189.2 82.3L190.2 85.1L191.9 87.9L194.0 90.7L196.1 93.7L197.6 96.8L198.1 100.0L197.6 103.2L196.1 106.3L194.0 109.3L191.9 112.1L190.2 114.9L189.2 117.7L189.0 120.8L189.5 124.0L190.4 127.4L191.2 131.0L191.4 134.4L190.6 137.5L188.9 140.3L186.4 142.6L183.3 144.5L180.3 146.3L177.6 148.3L175.6 150.5L174.3 153.2L173.5 156.4L173.0 160.0L172.4 163.5L171.2 166.7L169.4 169.4L166.7 171.2L163.5 172.4L160.0 173.0L156.4 173.5L153.2 174.3L150.5 175.6L148.3 177.6L146.3 180.3L144.5 183.3L142.6 186.4L140.3 188.9L137.5 190.6L134.4 191.4L131.0 191.2L127.4 190.4L124.0 189.5L120.8 189.0L117.7 189.2L114.9 190.2L112.1 191.9L109.3 194.0L106.3 196.1L103.2 197.6L100.0 198.1L96.8 197.6L93.7 196.1L90.7 194.0L87.9 191.9L85.1 190.2L82.3 189.2L79.2 189.0L76.0 189.5L72.6 190.4L69.0 191.2L65.6 191.4L62.5 190.6L59.7 188.9L57.4 186.4L55.5 183.3L53.7 180.3L51.7 177.6L49.5 175.6L46.8 174.3L43.6 173.5L40.0 173.0L36.5 172.4L33.3 171.2L30.6 169.4L28.8 166.7L27.6 163.5L27.0 160.0L26.5 156.4L25.7 153.2L24.4 150.5L22.4 148.3L19.7 146.4L16.7 144.5L13.6 142.6L11.1 140.3L9.4 137.5L8.6 134.4L8.8 131.0L9.6 127.4L10.5 124.0L11.0 120.8L10.8 117.7L9.8 114.9L8.1 112.1L6.0 109.3L3.9 106.3L2.4 103.2L1.9 100.0L2.4 96.8L3.9 93.7L6.0 90.7L8.1 87.9L9.8 85.1L10.8 82.3L11.0 79.2L10.5 76.0L9.6 72.6L8.8 69.0L8.6 65.6L9.4 62.5L11.1 59.7L13.6 57.4L16.7 55.5L19.7 53.6L22.4 51.7L24.4 49.5L25.7 46.8L26.5 43.6L27.0 40.0L27.6 36.5L28.8 33.3L30.6 30.6L33.3 28.8L36.5 27.6L40.0 27.0L43.6 26.5L46.8 25.7L49.5 24.4L51.7 22.4L53.6 19.7L55.5 16.7L57.4 13.6L59.7 11.1L62.5 9.4L65.6 8.6L69.0 8.8L72.6 9.6L76.0 10.5L79.2 11.0L82.3 10.8L85.1 9.8L87.9 8.1L90.7 6.0L93.7 3.9L96.8 2.4Z"/><path id="buyC" d="M100 25.5a74.5 74.5 0 1 1-.01 0" fill="none"/><text><textPath href="#buyC" textLength="464" lengthAdjust="spacing">POWERSOCKS ● STORE ● POWERSOCKS ● STORE ● </textPath></text></svg>
+    <span class="w w1">一旦、<br>買っちゃう</span><span class="w w2">アイツに<br>贈っちゃう</span><span class="w w3">クリスマス<br>ギフトに</span>
+    <svg class="ar" viewBox="0 0 20 20"><path d="M4 16 16 4M7 4h9v9"/></svg>
+  </span></span></a>
 
 <footer><span class="logo" style="width:150px" role="img" aria-label="POWERSOCKS"></span><span>勝負の日に履く、お守り。</span></footer>
 
@@ -975,6 +1013,12 @@ boards.querySelectorAll('.board').forEach(function(b){var p=b.dataset.p,d=P[p],c
 
 (function(){var b=[].slice.call(document.querySelectorAll('.bc'));function f(){var h=innerHeight;b.forEach(function(e){if(e.getBoundingClientRect().top<h*.7)e.classList.add('in')})}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 
+/* 購入バッジ：最初の1つはランダム、あとは4秒ごとに次へ。クリスマスの言葉は12/25まで */
+(function(){var w=[].slice.call(document.querySelectorAll('#kbadge .w'));if(!w.length)return;
+  if(Date.now()>=Date.parse('2026-12-26T00:00:00+09:00'))w.pop().remove();
+  var kb=document.getElementById('kbadge');var bd=document.getElementById('boards');function sz(){kb.classList.toggle('mini',scrollY>innerHeight*.6);kb.classList.toggle('off',bd.getBoundingClientRect().top<innerHeight*.8)}addEventListener('scroll',sz,{passive:true});addEventListener('resize',sz);sz();
+  var i=Math.floor(Math.random()*w.length);w[i].classList.add('on');
+  setInterval(function(){if(document.hidden)return;var o=w[i];i=(i+1)%w.length;w.forEach(function(e){e.classList.remove('out')});o.classList.remove('on');o.classList.add('out');w[i].classList.add('on')},4000)})();
 (function(){var q=matchMedia('(max-width:760px)'),v=document.querySelectorAll('.big svg');function f(){v.forEach(function(e,i){if(q.matches){e.setAttribute('preserveAspectRatio','none');e.setAttribute('viewBox',i?'-3 10 105 81':'-2 10 104 80')}else{e.setAttribute('preserveAspectRatio','none');e.setAttribute('viewBox',i?'-3 10 105 81':'-2 10 104 80')}})}f();q.addEventListener('change',f)})();
 (function(){var k=document.querySelector('.kv');if(!k)return;var done=false;function go(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){k.classList.add('ready')})})}
   if(document.documentElement.classList.contains('still')){k.classList.add('ready');return}
